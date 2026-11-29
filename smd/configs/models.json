@@ -1,4 +1,14 @@
 {
+  "qwen_image_21": {
+    "config": "smd/configs/experiments/qwen_image_21.py",
+    "steps": 4,
+    "name": "Qwen-Image-2.1 joint t2i/edit"
+  },
+  "moss_image": {
+    "config": "smd/configs/experiments/moss_image.py",
+    "steps": 8,
+    "name": "MOSS-Image-SFT"
+  },
   "flux1_dev": {
     "config": "smd/configs/experiments/flux1_dev.py",
     "steps": 4,

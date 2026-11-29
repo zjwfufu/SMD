@@ -47,6 +47,14 @@ def create_pivot_backend(net: nn.Module) -> PivotBackend:
 
     transformer = getattr(net, "transformer", None)
     if transformer is not None:
+        if getattr(net, "network_family", None) == "qwen_image_21":
+            from .backends.qwen_image_21 import QwenImage21PivotBackend
+
+            return QwenImage21PivotBackend()
+        if getattr(net, "network_family", None) == "moss_image":
+            from .backends.moss_image import MOSSImagePivotBackend
+
+            return MOSSImagePivotBackend()
         if getattr(net, "network_family", None) == "minimax_h3":
             from .backends.minimax_h3 import MiniMaxH3PivotBackend
 

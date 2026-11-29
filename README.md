@@ -83,6 +83,42 @@ See the [inference guide](.agents/skills/smd-distill/references/inference.md#stu
 >
 > Launching with `python` defaults to one GPU; use `--n-gpus` to choose the GPU count. See [H3 export and inference](.agents/skills/smd-distill/references/inference.md#h3-audio-video).
 
+### MOSS-Image and Qwen-Image-2.1
+
+Use the `moss_image` experiment for text-to-image and `qwen_image_21` for
+text-to-image or instruction-guided editing. The inference CLI loads either an
+exported full student or a native SMD adapter folder with
+`smd_lora.safetensors`, `adapter_config.json` and `sampling.json`. The adapter
+contains a trained normalization weight along with the LoRA tensors. The loader
+applies both and follows the checkpoint's sampling schedule and pinned base
+revision. Use `--base` to supply a local snapshot of that revision.
+
+Use Python 3.12 and a CUDA GPU. The verified MOSS environment used PyTorch
+2.7.1/CUDA 12.6, Diffusers 0.38.0 and Transformers 5.17.0. Qwen-Image-2.1
+requires a separate environment with
+[Diffusers 8d3c30b](https://github.com/huggingface/diffusers/commit/8d3c30bfda9b511c00992f40cff4170a5502814d)
+and Transformers 5.17.0.
+
+```bash
+python infer.py moss_image --weights /path/to/student --output outputs/moss \
+  --prompt "A red ceramic mug on a wooden table."
+python infer.py qwen_image_21 --weights /path/to/student --output outputs/qwen \
+  --prompt "Change only the mug to blue." --source-image reference.png \
+  --ratio-follow '<image1>' --output-resolution 512
+```
+
+For Qwen-Image-2.1, omit `--source-image` and `--ratio-follow` for text-to-image.
+Repeat `--source-image` to pass ordered references. PNG output preserves RGBA.
+Qwen model materials retain their [research license](licenses/Qwen-Image-2.1).
+
+The training recipes are in
+[`moss_image.py`](smd/configs/experiments/moss_image.py) and
+[`qwen_image_21.py`](smd/configs/experiments/qwen_image_21.py). Set the training
+manifest paths in the experiment config. MOSS uses reviewed `moss_prompt` data
+and builds fixed preview conditions with `python tools/cache_moss_prompt_samples.py`.
+Qwen uses separate text-to-image and editing manifests and a hash-bound
+training approval manifest.
+
 ## Training
 
 Choose a configuration from the [training experiments](smd/configs/experiments) and prepare your data using the [data guide](.agents/skills/smd-distill/references/data.md).

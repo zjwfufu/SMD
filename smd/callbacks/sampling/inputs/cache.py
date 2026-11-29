@@ -16,6 +16,7 @@ def cache_key(config):
     net = config.model.net
     target = str(net._target_)
     for token, key in (
+        ("MOSSImage", "moss_image"),
         ("SD35Medium", "sd35"),
         ("Flux2", "flux2_4b"),
         ("Flux", "flux1"),
@@ -81,6 +82,8 @@ def signature(config, source):
         ROOT / "smd/callbacks/sampling/inputs/assets.py",
         ROOT / "smd/callbacks/sampling/inputs/sources.py",
     ]
+    if value["key"] == "moss_image":
+        paths.append(ROOT / "tools/cache_moss_prompt_samples.py")
     if "dataset" in source:
         loader_module = source["dataset"]["loader"].rsplit(".", 1)[0]
         # Released source manifests retain this original loader identifier.

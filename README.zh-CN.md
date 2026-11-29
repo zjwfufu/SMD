@@ -83,6 +83,36 @@ python infer.py qwen_image --weights /path/to/exported_student \
 >
 > 直接用 `python` 启动时默认为单卡，通过 `--n-gpus` 指定 GPU 数量。具体步骤见 [H3 导出与推理](.agents/skills/smd-distill/references/inference.md#h3-audio-video)。
 
+### MOSS-Image 与 Qwen-Image-2.1
+
+`moss_image` 支持文生图，`qwen_image_21` 支持文生图和指令编辑。推理入口接受完整
+学生权重，也支持包含 `smd_lora.safetensors`、`adapter_config.json` 和
+`sampling.json` 的 SMD 适配器目录。加载器同时应用 LoRA 和训练后的归一化权重，
+使用 checkpoint 自带的采样计划与基座 revision。可用 `--base` 指定该 revision 的本地快照。
+
+使用 Python 3.12 和 CUDA GPU。MOSS 已验证环境为 PyTorch 2.7.1/CUDA 12.6、
+Diffusers 0.38.0 和 Transformers 5.17.0。Qwen-Image-2.1 请使用独立环境，安装
+[Diffusers 8d3c30b](https://github.com/huggingface/diffusers/commit/8d3c30bfda9b511c00992f40cff4170a5502814d)
+和 Transformers 5.17.0。
+
+```bash
+python infer.py moss_image --weights /path/to/student --output outputs/moss \
+  --prompt "A red ceramic mug on a wooden table."
+python infer.py qwen_image_21 --weights /path/to/student --output outputs/qwen \
+  --prompt "Change only the mug to blue." --source-image reference.png \
+  --ratio-follow '<image1>' --output-resolution 512
+```
+
+Qwen 文生图可省略 `--source-image` 和 `--ratio-follow`。编辑时可重复提供
+`--source-image` 以传入有序参考图。PNG 输出保留 RGBA。Qwen 模型材料适用
+[研究许可](licenses/Qwen-Image-2.1)。
+
+训练配置见 [MOSS](smd/configs/experiments/moss_image.py) 和
+[Qwen-Image-2.1](smd/configs/experiments/qwen_image_21.py)。在配置中指定训练
+manifest。MOSS 使用审核过的 `moss_prompt`，运行
+`python tools/cache_moss_prompt_samples.py` 构建固定预览条件。Qwen 分别读取文生图
+和编辑 manifest，并校验与数据哈希绑定的训练审批记录。
+
 ## 训练
 
 从[训练配置目录](smd/configs/experiments)选择配置，按[数据指南](.agents/skills/smd-distill/references/data.md)准备数据。

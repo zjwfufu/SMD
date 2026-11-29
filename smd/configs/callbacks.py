@@ -21,6 +21,8 @@ def fixed_preview_source(config):
         name = "h3_" + config.model.h3_condition_mode
     elif ".QwenImageEdit." in target:
         name = "qwen_image_edit"
+    elif ".MOSSImage." in target:
+        name = "moss_image"
     elif ".Hunyuan3DShape." in target:
         name = "hunyuan3d_shape"
     elif ".Trellis2." in target:
@@ -28,6 +30,11 @@ def fixed_preview_source(config):
     else:
         name = "text_to_video" if ".Wan." in target or ".CausalWan." in target else "text_to_image"
     asset = json.loads((_ASSETS / f"{name}.json").read_text(encoding="utf-8"))
+    if name == "moss_image":
+        shape = config.model.input_shape
+        expected = {"width": int(shape[-1]) * 16, "height": int(shape[-2]) * 16}
+        if asset["canvas"] != expected:
+            raise ValueError(f"{name} previews require {asset['canvas']}, but the model canvas is {expected}.")
     if "assets" in asset:
         return {"assets": asset["assets"]}
     if "prompts" in asset:

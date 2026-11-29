@@ -112,6 +112,7 @@ def cond_repeat_for_vis(cond: CondTree, n: int) -> CondTree:
 #   1. Add an entry here.
 #   2. That's it — tree operations already handle your format.
 MASK_INDEX: dict[str, int] = {
+    "moss_image": 1,
     "lens": 1,  # (list[Tensor], mask) → mask is index 1
     "qwenimage": 1,  # (embeds, mask) → mask is index 1
     "qwen_image": 1,  # current QwenImage network_family

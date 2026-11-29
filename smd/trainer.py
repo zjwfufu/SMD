@@ -43,6 +43,24 @@ def _decode_condition_image_bytes(image_bytes: bytes):
     return PILImage.open(io.BytesIO(image_bytes)).convert("RGBA")
 
 
+def resolve_checkpoint_iterations(config):
+    values = getattr(config, "checkpoint_iterations", None)
+    if values is None:
+        return None
+    values = list(values)
+    if any(type(value) is not int or not 0 < value < config.max_iter for value in values):
+        raise ValueError("checkpoint_iterations must contain positive optimizer iterations below max_iter.")
+    if values != sorted(set(values)):
+        raise ValueError("checkpoint_iterations must be strictly increasing without duplicates.")
+    return frozenset(values)
+
+
+def checkpoint_due(iteration, interval, explicit_iterations):
+    if explicit_iterations is not None:
+        return iteration in explicit_iterations
+    return iteration % interval == 0
+
+
 class Trainer:
     def __init__(self, config: BaseConfig, auto_resume: Optional[AutoResumeInterface] = None):
         """
@@ -56,6 +74,7 @@ class Trainer:
         """
 
         self.config = config
+        self.checkpoint_iterations = resolve_checkpoint_iterations(config.trainer)
         set_global_vars(self.config.trainer.global_vars)
 
         # Initialize auto-resume (defaults to NoOpAutoResume if not provided)
@@ -265,7 +284,7 @@ class Trainer:
             # save checkpoint
             just_saved_checkpoint = False
             latest_checkpoint_path = None
-            if iter_cur % self.config.trainer.save_ckpt_iter == 0:
+            if checkpoint_due(iter_cur, self.config.trainer.save_ckpt_iter, self.checkpoint_iterations):
                 latest_checkpoint_path = self.save_checkpoint(model, iter_cur)
                 just_saved_checkpoint = True
 
@@ -629,6 +648,14 @@ class Trainer:
         """
         ctx = dict(device=model.device, dtype=model.precision)
         data = basic_utils.to(data, **ctx)
+        if getattr(model.net, "network_family", None) == "qwen_image_21":
+            if augment_pipe is not None:
+                raise ValueError("Native Qwen21 conditioning does not support external image augmentation.")
+            from smd.datasets.qwen_image_21 import preprocess_joint_batch
+
+            return preprocess_joint_batch(
+                model.net, data, negative_prompt=getattr(model.config, "neg_prompt", None),
+            )
         if getattr(model.net, "network_family", None) == "minimax_h3":
             if augment_pipe is not None:
                 raise ValueError("H3 cached conditions do not support image augmentation pipelines.")

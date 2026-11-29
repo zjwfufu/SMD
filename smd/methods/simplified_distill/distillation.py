@@ -5,6 +5,7 @@
 from dataclasses import replace
 import torch
 from smd.networks.io_contract import NetworkIOAdapter
+from smd.utils.distributed import get_rank
 from .data import TrainingBatch
 from .sampling import sample_query_alphas
 from .model import StudentPivotModel
@@ -75,6 +76,9 @@ class SimplifiedDistillation(StudentPivotModel):
         return loss, metrics, endpoint
 
     def query_alphas(self, batch, schedule, state):
+        stream_index = 0
+        if self.config.query_seed is not None:
+            stream_index = (get_rank() << 32) + len(self.training_batch_reuse.visited)
         return sample_query_alphas(
             self.config.query_alpha_mode,
             iteration=batch.iteration,
@@ -83,6 +87,8 @@ class SimplifiedDistillation(StudentPivotModel):
             num_query_points=self.config.pivot_num_query_points,
             device=self.device,
             dtype=state.dtype,
+            seed=self.config.query_seed,
+            stream_index=stream_index,
         )
 
     def teacher_for_batch(self, batch):
@@ -145,10 +151,17 @@ class SimplifiedDistillation(StudentPivotModel):
         return self.policy.sample_student(*args, **kwargs)
 
     def get_sampler_snapshot(self):
-        return {
+        snapshot = {
             "type": "flow_match_euler_student",
             "student_sample_steps": self.config.student_sample_steps,
             "final_step_size_scale": self.config.final_step_size_scale,
             "embedded_guidance_scale": self.config.embedded_guidance_scale,
             "input_shape": list(self.input_shape),
         }
+        if not self.config.dynamic_shift and getattr(self.net, "export_explicit_sigma_grid", False):
+            segments = self.policy._segment_schedule(list(self.input_shape))
+            snapshot["sigma_grid"] = [
+                *(float(segment.sigma_start) for segment in segments),
+                float(segments[-1].sigma_end),
+            ]
+        return snapshot

@@ -195,6 +195,7 @@ class BaseTrainerConfig:
 
     # save checkpoint frequency
     save_ckpt_iter: int = 5000
+    checkpoint_iterations: Optional[List[int]] = None
     # Save one final checkpoint after the training loop completes.
     save_final_checkpoint: bool = True
     # test on validation set frequency

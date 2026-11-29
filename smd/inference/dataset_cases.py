@@ -15,6 +15,16 @@ def select_case(config, experiment, index=0, route=None):
     loader = config.dataloader_train
     target = loader['_target_']
     manifest = {'source': 'training_dataset', 'loader': target, 'case_index': index}
+    if target.endswith('.QwenImage21JointLoader'):
+        from smd.datasets.qwen_image_21 import select_inference_case
+        task = route or 'edit'
+        if task not in {'t2i', 'edit'}:
+            raise ValueError('Qwen21 dataset route must be t2i or edit')
+        data, details = select_inference_case(
+            loader.t2i_manifest, loader.edit_manifest, loader.approval_manifest, index, task=task,
+        )
+        manifest.update(details)
+        return data, manifest
     if target.endswith(('.EditImageTarLoader', '.Hunyuan3DShapeImageLoader',
                         '.TrellisShapeWDSLoader', '.TrellisTextureWDSLoader')):
         if route is not None:
@@ -63,6 +73,14 @@ def select_case(config, experiment, index=0, route=None):
 
 def save_input(data, manifest, output):
     """Keep the source image beside output media for an honest visual comparison."""
+    if data.get('source_images'):
+        filenames = []
+        for index, image in enumerate(data['source_images']):
+            name = f'input-{index:02d}.png'
+            image.save(output / name)
+            filenames.append(name)
+        manifest['input_images'] = filenames
+        return
     if not manifest.get('input_image'): return
     from PIL import Image
     import io

@@ -23,6 +23,7 @@ class ModelConfig(BaseModelConfig):
     final_step_size_scale: float = 0.5
     pivot_num_query_points: int = 4
     query_alpha_mode: str = "random"
+    query_seed: int | None = None
     query_point_sampling: str = "raw_t"
     teacher_window_alpha: float = 0.0
     per_segment_backward: bool = True

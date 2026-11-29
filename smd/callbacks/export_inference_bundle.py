@@ -224,6 +224,8 @@ class ExportInferenceBundle(Callback):
             "noise_scheduler": schedule,
             "sampler": sampler,
         }
+        if getattr(net, "model_revision", None):
+            metadata["model_revision"] = str(net.model_revision)
         student_init_checkpoint = getattr(model.config, "student_init_checkpoint", None)
         if student_init_checkpoint is not None:
             metadata["student_init_checkpoint"] = str(student_init_checkpoint)

@@ -1,0 +1,199 @@
+{
+  "license": "Apache-2.0",
+  "canvas": {"width": 1024, "height": 1024},
+  "cases": [
+    {
+      "id": "glass_and_ceramic",
+      "checks": ["Exactly three bottles and two cups", "Color binding and front/back relations", "Glass transmission versus matte ceramic"],
+      "draft": {
+        "caption": "A carefully arranged tabletop photograph of exactly five containers: three slender glass bottles in the back row and two ceramic cups in front. From left to right, the bottles are amber, cobalt blue, and colorless. The amber and cobalt bottles are empty; the colorless bottle is half filled with clear water, its horizontal meniscus visible through the body and its base casting a pale caustic onto the table. The front-left cup is matte ivory with its handle pointing left, and the front-right cup is charcoal glazed ceramic with its handle pointing right. A small gap separates the cups; neither obscures the bottles' shoulders. All five bases rest on the same pale oak surface. A folded oatmeal linen cloth runs underneath the cups without hiding their silhouettes. Photograph from slightly above tabletop height with a normal lens, showing the entire arrangement and enough empty wall above the bottle necks. Low afternoon sunlight enters from the left through a narrow window, producing warm transmitted amber and blue patches, while cool light from the right defines the clear glass edges. Small glaze irregularities, the linen weave, and the different thicknesses of the glass remain visible. The background is a softly lit warm-gray plaster wall, with no lettering, labels, extra vessels, or decorative props."
+      }
+    },
+    {
+      "id": "red_panda_clockmaker",
+      "checks": ["One character performing a specific two-paw action", "Layered workshop depth", "Mixed warm/cool light and material separation"],
+      "draft": {
+        "caption": "An intimate gouache-and-colored-pencil illustration of one anthropomorphic red panda repairing an open pocket watch at a crowded wooden workbench. The red panda wears a faded indigo shirt and a scuffed tan leather apron; round brass magnifying goggles are pushed onto its forehead, leaving both eyes visible. Its right forepaw holds fine tweezers above a tiny brass gear, and its left forepaw steadies the watch case on a dark suede pad. Its muzzle is close to the mechanism, ears tilted forward in concentration. Show both forepaws clearly without adding extra limbs. In the foreground, several loose gears lie in a shallow parts tray beside a coiled mainspring and a single small screwdriver. Behind the character, narrow drawers, hanging clock keys, and two unfinished wooden clock cases recede into shadow. A rain-streaked window on the right shows a blue evening street, while a green-shaded desk lamp on the left throws a warm pool of light across the paws, polished gear teeth, and worn bench edge. Compose the scene at the panda's eye level, with the watch and face forming the focal triangle; the striped tail curves beneath the stool rather than across the work surface. Visible dry-brush grain and gentle pencil contours give the metal, fur, leather, and wet window distinct textures. No captions or legible lettering."
+      }
+    },
+    {
+      "id": "greenhouse_library",
+      "checks": ["Exactly three people across three depth planes", "Architectural perspective and occlusion", "Foliage, glass, books, and directional light"],
+      "draft": {
+        "caption": "An architectural photograph inside a Victorian greenhouse converted into a public reading room, viewed from the entrance along a central stone aisle. Slender dark-green iron ribs support the tall glass roof; straight verticals and a restrained wide-angle perspective keep the structure believable. Bookshelves occupy the lower side walls, with climbing vines trained above rather than covering the book spines. Exactly three people inhabit separate depth planes: in the near-left foreground, a woman in a rust cardigan sits at an oak table studying an open botanical atlas; halfway down the right side, a man in a pale-blue shirt stands on the floor reaching for a book; at the far end, a person in a cream sweater reads on a bench beneath the arched window. None faces the camera. A large fern partly overlaps the foreground table leg, but does not conceal the reader's hands or the open pages. Late sunlight after rain passes through the upper-left roof panes, drawing diagonal shafts through the humid air and warm patches across the aisle. Droplets cling to the outside of the glass while the interior books and furniture remain dry. Include cool green foliage in shadow, honey-colored wood, soft reflections in the roof, and the gradual loss of contrast toward the distant window. There are no additional people, hanging signs, or oversized plants blocking the central perspective."
+      }
+    },
+    {
+      "id": "engraved_watch_handover",
+      "checks": ["Two distinct characters and interacting hands", "Exact engraved English text", "Foreground detail without losing facial expressions"],
+      "draft": {
+        "caption": "A close documentary-style photograph of a watchmaker handing a restored silver pocket watch to its owner across a wooden counter. The gray-haired watchmaker is on the left in a charcoal work apron; the younger owner is on the right in a moss-green coat. Their expressions are quiet and attentive rather than posed smiles. The watchmaker's open left palm supports the watch in the lower center, with the engraved outer back turned toward the camera; the owner's right index finger approaches the rim without covering the engraving. Their other hands rest separately on the counter. The silver back reads exactly \"FOR THE JOURNEY\" in two centered engraved lines, \"FOR THE\" above \"JOURNEY\", with darkened grooves that remain legible against the brushed metal. The watch occupies enough of the foreground for the inscription to be read, while both faces remain recognizable in the upper half of the composition. A short section of chain rests in a loose curve on the counter. Soft window light from the right catches scratches on the case, the watchmaker's lined fingertips, and the coat's wool fibers; warm reflected light from the shop balances the shadows. Use a normal-lens perspective and moderately shallow depth of field, with blurred tools behind the watchmaker but no blur over the inscription or touching fingers. No other visible text or additional watches."
+      }
+    },
+    {
+      "id": "storm_coast",
+      "checks": ["Foreground ecology and distant narrative", "One person with readable silhouette", "Coherent weather, reflections, and atmospheric depth"],
+      "draft": {
+        "caption": "A coastal landscape photograph taken just after a storm, looking diagonally from a foreground tide pool toward a lighthouse on the distant right-hand headland. The pool fills the lower-left corner: clear shallow water reveals small pebbles, a cluster of closed mussels, and one red shore crab gripping the wet rock at its edge. The crab is a small but recognizable foreground subject, not an oversized creature. Dark layered rocks form a broken S-shaped leading line through the center toward the cliff path. Exactly one person in a mustard-yellow raincoat stands beside the wooden railing on that path, providing scale against the white lighthouse and the low grass. A receding bank of slate-blue clouds occupies the left sky, while a narrow opening near the right horizon sends warm low sunlight onto the lighthouse wall and selected wet rock edges. The sea is still rough, with white foam tracing the coves, but no rain is falling in the foreground. Use a deep-focus, low viewpoint that keeps the tide-pool textures clear and the headland softened by salt haze. The palette moves from cool green-brown water and black stone to pale warm light on the horizon. Preserve natural differences between glossy wet rock, translucent water, foamy surf, and matte rain-soaked grass; no boats, extra people, captions, or fantasy elements."
+      }
+    },
+    {
+      "id": "six_solids",
+      "checks": ["Exactly six solids", "Color/shape binding", "Three front/back pairs and controlled partial occlusion"],
+      "draft": {
+        "caption": "A precise studio still life containing exactly six geometric solids on one unmarked light-gray tabletop. The front row, from left to right, consists of a matte red cube, a transparent cobalt-blue glass sphere, and a satin yellow cone standing on its circular base with its tip upward. Directly behind the red cube is a taller white cylinder; the cube hides the cylinder's lower front edge, but the elliptical top remains fully visible. Behind the blue sphere is a green torus standing upright with its central hole visible above and around the sphere, without the two objects intersecting. Behind the yellow cone lies a purple triangular prism, its long axis running left to right and its triangular right end visible beside the cone. Leave small gaps between neighboring front-row objects so their silhouettes remain separate. View from a little above the table at a three-quarter angle, keeping all six objects inside the frame and the rear objects clearly associated with their corresponding front objects. A broad softbox above-left produces consistent shadows to the right; a faint white reflection outlines the blue sphere, while the red cube stays visibly matte. The tabletop and background merge through a gentle neutral-gray gradient. No pedestals, labels, letters, additional shapes, floating objects, or mirrored duplicates."
+      }
+    },
+    {
+      "id": "optics_exhibition",
+      "checks": ["Chinese/English exact typography", "Three distinct physical mechanisms", "Equal-width panels and clear reading hierarchy"],
+      "draft": {
+        "width": 1024, "height": 1024, "bbox_coord_space": "abs", "bbox_format": "xyxy",
+        "summary": {
+          "caption": "A bilingual optical-science exhibition poster on warm ivory paper. A large navy Chinese heading and a smaller English subtitle sit above three equally prominent vertical diagram panels. The panels use restrained flat vector drawing, fine navy outlines, and bright yellow incident light. Their diagrams illustrate reflection, refraction, and diffraction respectively, with enough empty space around the labels to read them. A short Chinese line closes the page. No extra copy, decorative equations, logos, or photographic background.",
+          "canvas": "multi_panel",
+          "palette": ["ivory", "navy", "light yellow", "cyan", "coral"]
+        },
+        "items": [
+          {"label": "text", "caption": "Large centered navy Chinese title in a clean bold typeface.", "bbox": [64, 52, 960, 150], "text": "光的三种旅程"},
+          {"label": "text", "caption": "Smaller widely spaced English subtitle, centered.", "bbox": [64, 170, 960, 215], "text": "REFLECT / REFRACT / DIFFRACT"},
+          {"label": "object", "caption": "Left pale-blue panel: a thin straight mirror, a dashed normal at the point of incidence, and yellow incoming and outgoing rays on the same side of the mirror, making equal angles to the normal. Arrowheads distinguish arrival and reflection.", "bbox": [64, 300, 344, 700]},
+          {"label": "object", "caption": "Middle pale-peach panel: a transparent triangular glass prism bends an entering white-yellow ray; a narrow fan of red through violet rays emerges from the other face, clearly separated from the incident ray.", "bbox": [372, 300, 652, 700]},
+          {"label": "object", "caption": "Right pale-blue panel: two narrow vertical slits illuminated from the left by parallel yellow wavefronts; curved overlapping wavefronts spread toward a screen on the right, where alternating bright and dark bands are visible.", "bbox": [680, 300, 960, 700]},
+          {"label": "text", "caption": "Centered bilingual label under the left diagram.", "bbox": [64, 742, 344, 796], "text": "反射 / REFLECT"},
+          {"label": "text", "caption": "Centered bilingual label under the middle diagram.", "bbox": [372, 742, 652, 796], "text": "折射 / REFRACT"},
+          {"label": "text", "caption": "Centered bilingual label under the right diagram.", "bbox": [680, 742, 960, 796], "text": "衍射 / DIFFRACT"},
+          {"label": "text", "caption": "A single centered navy closing line, smaller than the title.", "bbox": [64, 884, 960, 938], "text": "看见光，也看见规律。"}
+        ]
+      }
+    },
+    {
+      "id": "tea_campaign",
+      "checks": ["Exact Chinese punctuation and copy", "Product-label placement", "Editorial negative space and material rendering"],
+      "draft": {
+        "width": 1024, "height": 1024, "bbox_coord_space": "abs", "bbox_format": "xyxy",
+        "summary": {
+          "caption": "A quiet Chinese spring-tea campaign, combining a softly lit product photograph with carefully placed dark-green Chinese typography. Pale celadon paper fills the background, with a faint misty mountain wash confined to the middle distance. The headline dominates the upper third; a closed tea tin is the hero at lower left, balanced by a shallow cup on the right. Gentle window light reveals paper fibers, brushed tin, thin porcelain, and translucent tea. Generous empty space keeps every line readable. No additional brand copy, seals, prices, dates, or watermarks.",
+          "canvas": "single",
+          "palette": ["pale celadon", "deep forest green", "warm ivory", "tea amber"]
+        },
+        "items": [
+          {"label": "text", "caption": "Large dark-green Chinese headline, one clear horizontal line.", "bbox": [64, 70, 960, 178], "text": "把春天，泡进今天。"},
+          {"label": "text", "caption": "A smaller centered product description beneath the headline.", "bbox": [160, 218, 864, 270], "text": "雨前龙井 · 清鲜回甘"},
+          {"label": "object", "caption": "One tall closed forest-green cylindrical tea tin, photographed at a slight three-quarter angle, its softly brushed surface catching a vertical highlight. A broad unprinted ivory label area faces the viewer.", "bbox": [120, 380, 575, 890]},
+          {"label": "text", "caption": "Dark-green Chinese brand lettering on the tin's front ivory label, following the gently curved surface without losing legibility.", "bbox": [180, 560, 510, 648], "text": "山间来信"},
+          {"label": "object", "caption": "One shallow ivory porcelain tea cup on the same surface, seen slightly from above and filled with pale amber-green tea; a delicate rim highlight and a soft grounded shadow.", "bbox": [650, 660, 920, 870]},
+          {"label": "object", "caption": "A single slender fresh tea twig with two small leaves, placed diagonally in the open space between the tin and cup without covering either.", "bbox": [580, 430, 840, 595]},
+          {"label": "text", "caption": "A restrained centered closing line below the products.", "bbox": [160, 936, 864, 990], "text": "慢一点，春天会留下。"}
+        ]
+      }
+    },
+    {
+      "id": "water_cycle",
+      "checks": ["Mechanistically correct arrows", "Bilingual labels", "Coherent diagram regions and reading order"],
+      "draft": {
+        "width": 1024, "height": 1024, "bbox_coord_space": "abs", "bbox_format": "xyxy",
+        "summary": {
+          "caption": "An approachable water-cycle teaching diagram with watercolor landforms and crisp vector arrows on an ivory page. Water at lower left, a forested slope at lower right, and a cloud above are connected by a clear clockwise cycle: sunlight drives evaporation upward, vapor condenses into the cloud, rain falls over land, and surface runoff returns downhill to the water. Labels sit in clear paper areas rather than across the arrows or scenery. No extra processes, decorative formulae, legends, or invented statistics.",
+          "canvas": "single",
+          "palette": ["ivory", "lake blue", "leaf green", "warm yellow", "soft gray"]
+        },
+        "items": [
+          {"label": "text", "caption": "Large centered Chinese heading in dark blue.", "bbox": [64, 48, 960, 138], "text": "水的循环"},
+          {"label": "object", "caption": "A low blue lake with a shallow shoreline, receiving a small stream from the right; watercolor ripples remain inside the water.", "bbox": [80, 680, 430, 840]},
+          {"label": "object", "caption": "A green forested hill with a visible soil slope descending toward the lake on the left.", "bbox": [650, 610, 945, 850]},
+          {"label": "object", "caption": "A soft white and cool-gray cloud above the hill, with compact curled edges suggesting condensed water droplets.", "bbox": [430, 210, 760, 350]},
+          {"label": "object", "caption": "A simple warm-yellow sun with short rays, providing visible energy to the lake below.", "bbox": [90, 245, 230, 385]},
+          {"label": "object", "caption": "An upward curving blue arrow and a few pale vapor wisps, rising from the lake toward the cloud; the arrowhead points upward.", "bbox": [370, 370, 435, 670]},
+          {"label": "object", "caption": "Blue raindrops and a downward arrow from the cloud toward the hillside; the arrowhead points down to the land.", "bbox": [620, 350, 740, 490]},
+          {"label": "object", "caption": "A blue stream and left-pointing curved arrow following the downhill slope from the hill back into the lake.", "bbox": [420, 740, 765, 850]},
+          {"label": "text", "caption": "Bilingual evaporation label in clear space to the left of the rising arrow.", "bbox": [48, 455, 345, 530], "text": "蒸发 / EVAPORATION"},
+          {"label": "text", "caption": "Bilingual condensation label directly above the cloud.", "bbox": [410, 150, 830, 198], "text": "凝结 / CONDENSATION"},
+          {"label": "text", "caption": "Bilingual precipitation label below and to the right of the falling rain.", "bbox": [655, 520, 1000, 580], "text": "降水 / PRECIPITATION"},
+          {"label": "text", "caption": "Bilingual runoff label below the returning stream.", "bbox": [380, 874, 790, 928], "text": "径流 / RUNOFF"},
+          {"label": "text", "caption": "One small but readable explanatory sentence along the bottom margin.", "bbox": [64, 958, 960, 1006], "text": "太阳驱动，水在陆地、海洋和大气之间循环。"}
+        ]
+      }
+    },
+    {
+      "id": "lantern_storyboard",
+      "checks": ["Three-panel character/object consistency", "Narrative progression", "Chinese title, panel labels, and speech bubble"],
+      "draft": {
+        "width": 1024, "height": 1024, "bbox_coord_space": "abs", "bbox_format": "xyxy",
+        "summary": {
+          "caption": "A three-panel illustrated story on warm cream paper, read from left to right. Fine ink contours and translucent watercolor show the same small red panda in an ochre raincoat and teal satchel throughout, with the same red hexagonal paper lantern. Tall panels have thin dark borders and even cream gutters. Rainy blue surroundings contrast with the growing warm light of the repaired lantern. The title sits above the panels, short Chinese labels below them, and a single speech bubble belongs only to the final panel. No other words or characters.",
+          "canvas": "multi_panel",
+          "palette": ["cream", "rain blue", "ochre", "teal", "lantern red", "warm yellow"]
+        },
+        "items": [
+          {"label": "text", "caption": "Large hand-lettered Chinese title centered over the three panels.", "bbox": [64, 60, 960, 160], "text": "借来的一束光"},
+          {"label": "object", "caption": "First bordered panel: the red panda, wearing the ochre raincoat and teal satchel, crouches under a porch and discovers an unlit red hexagonal paper lantern. A small tear is visible at its lower-left corner; rain falls beyond the sheltered porch.", "bbox": [40, 230, 336, 820]},
+          {"label": "object", "caption": "Second bordered panel: the same red panda in the same clothing sits at a small wooden table indoors, carefully pressing a pale star-shaped paper patch over the lantern's lower-left tear. The repaired red lantern begins to glow; the rainy window connects this scene to the first.", "bbox": [364, 230, 660, 820]},
+          {"label": "object", "caption": "Third bordered panel: the same red panda and clothing stand beneath the porch, hanging the now glowing red hexagonal lantern from a hook. The pale star patch remains at the lower-left corner. Warm light spreads onto the wet path beyond the shelter, leaving room above the character for a speech bubble.", "bbox": [688, 230, 984, 820]},
+          {"label": "text", "caption": "Centered dark-blue label beneath the first panel.", "bbox": [40, 850, 336, 910], "text": "发现"},
+          {"label": "text", "caption": "Centered dark-blue label beneath the second panel.", "bbox": [364, 850, 660, 910], "text": "修好"},
+          {"label": "text", "caption": "Centered dark-blue label beneath the third panel.", "bbox": [688, 850, 984, 910], "text": "分享"},
+          {"label": "text", "caption": "A cream speech bubble with a small tail toward the red panda in the final panel; clear dark handwritten Chinese lettering inside.", "bbox": [722, 270, 962, 365], "text": "让路亮一点。"}
+        ]
+      }
+    },
+    {
+      "id": "fictional_transit_map",
+      "checks": ["Five stations and a shared interchange", "Two route colors and topology", "Chinese labels without line collisions"],
+      "draft": {
+        "width": 1024, "height": 1024, "bbox_coord_space": "abs", "bbox_format": "xyxy",
+        "summary": {
+          "caption": "A clean fictional transit-map poster on a warm-white background. A horizontal orange route connects three stations from left to right; a vertical teal route crosses it at the central interchange and connects a north and south station. Exactly five station locations are drawn, with the central location shared by both routes. Route lines are straight and consistent in thickness, ending at their terminal stations; station labels are offset into empty space, never laid across a colored route. Use a double-ring circle for the interchange and simple white-centered circles for the four terminals. A two-entry legend at the bottom matches the route colors. No other stations, geographic boundaries, directional arrows, or fine print.",
+          "canvas": "single",
+          "palette": ["warm white", "dark charcoal", "orange", "teal"]
+        },
+        "items": [
+          {"label": "text", "caption": "Large charcoal Chinese heading.", "bbox": [64, 60, 960, 146], "text": "慢城路线图"},
+          {"label": "text", "caption": "Smaller Chinese subtitle below the heading.", "bbox": [64, 170, 960, 215], "text": "沿着书香，去看海"},
+          {"label": "object", "caption": "A single orange horizontal route, from the left terminal through the central interchange to the right terminal.", "bbox": [160, 500, 865, 540]},
+          {"label": "object", "caption": "A single teal vertical route, from the north terminal through the central interchange to the south terminal.", "bbox": [492, 290, 532, 750]},
+          {"label": "object", "caption": "Left terminal: white-centered circle with an orange outline, on the horizontal route.", "bbox": [153, 505, 183, 535]},
+          {"label": "object", "caption": "Central shared interchange: a clear white-centered double-ring charcoal circle over the route crossing.", "bbox": [490, 498, 534, 542]},
+          {"label": "object", "caption": "Right terminal: white-centered circle with an orange outline, on the horizontal route.", "bbox": [841, 505, 871, 535]},
+          {"label": "object", "caption": "North terminal: white-centered circle with a teal outline, on the vertical route.", "bbox": [497, 285, 527, 315]},
+          {"label": "object", "caption": "South terminal: white-centered circle with a teal outline, on the vertical route.", "bbox": [497, 725, 527, 755]},
+          {"label": "text", "caption": "Left terminal name below its circle.", "bbox": [64, 570, 272, 625], "text": "松林"},
+          {"label": "text", "caption": "Interchange name above and to the right of its circle, clear of both routes.", "bbox": [560, 440, 750, 495], "text": "书院"},
+          {"label": "text", "caption": "Right terminal name below its circle.", "bbox": [752, 570, 960, 625], "text": "灯塔"},
+          {"label": "text", "caption": "North terminal name to the right of its circle.", "bbox": [565, 255, 780, 310], "text": "北门"},
+          {"label": "text", "caption": "South terminal name to the right of its circle.", "bbox": [565, 715, 780, 770], "text": "南港"},
+          {"label": "object", "caption": "A short orange horizontal swatch for the first legend entry, clearly not part of the network.", "bbox": [100, 880, 190, 892]},
+          {"label": "text", "caption": "First legend entry beside the orange swatch.", "bbox": [215, 850, 475, 918], "text": "橙线 · 书海线"},
+          {"label": "object", "caption": "A short teal horizontal swatch for the second legend entry, clearly not part of the network.", "bbox": [512, 880, 602, 892]},
+          {"label": "text", "caption": "Second legend entry beside the teal swatch.", "bbox": [627, 850, 948, 918], "text": "青线 · 城南线"}
+        ]
+      }
+    },
+    {
+      "id": "exploded_lantern",
+      "checks": ["Four ordered assemblies", "Isometric material consistency", "Chinese callouts and English subtitle"],
+      "draft": {
+        "width": 1024, "height": 1024, "bbox_coord_space": "abs", "bbox_format": "xyxy",
+        "summary": {
+          "caption": "An editorial exploded-view illustration of a portable lantern, on a very pale gray background. Four coherent assemblies are separated vertically along one dotted guide axis, in consistent three-quarter isometric perspective: carry handle, translucent shade, circular light-source module, and weighted base. All parts share the same scale and alignment, making their assembly order visible. Fine gray leader lines connect the parts to their side labels without crossing another part. Soft contact-like shading gives the components volume without suggesting they sit on separate pedestals. No engineering dimensions, fastener counts, extra components, logos, or unrelated text.",
+          "canvas": "single",
+          "palette": ["pale gray", "forest green", "brushed silver", "translucent ivory", "warm white"]
+        },
+        "items": [
+          {"label": "text", "caption": "Large charcoal Chinese title.", "bbox": [64, 45, 960, 130], "text": "便携灯 · 结构示意"},
+          {"label": "text", "caption": "Smaller centered English subtitle.", "bbox": [190, 155, 834, 200], "text": "PORTABLE LANTERN"},
+          {"label": "object", "caption": "A thin light-gray dotted vertical guide axis behind the four assemblies.", "bbox": [508, 240, 516, 885]},
+          {"label": "object", "caption": "One curved forest-green carry-handle assembly, shown above the shade, with softly rounded edges and two short attachment ends pointing downward.", "bbox": [390, 230, 634, 350]},
+          {"label": "object", "caption": "One translucent ivory cylindrical shade assembly, open at the bottom, with a subtle ribbed wall and an elliptical upper rim in matching isometric perspective.", "bbox": [355, 390, 669, 560]},
+          {"label": "object", "caption": "One circular brushed-silver light-source module, with a small warm-white central emitter and a visible shallow rim, aligned below the shade.", "bbox": [390, 620, 634, 695]},
+          {"label": "object", "caption": "One low rounded forest-green base assembly, elliptical in perspective, with a recessed upper seat matching the shade's diameter.", "bbox": [355, 760, 669, 880]},
+          {"label": "text", "caption": "Chinese callout to the left of the carry handle.", "bbox": [65, 260, 290, 315], "text": "提环"},
+          {"label": "text", "caption": "Chinese callout to the right of the translucent shade.", "bbox": [735, 450, 960, 505], "text": "灯罩"},
+          {"label": "text", "caption": "Chinese callout to the left of the light-source module.", "bbox": [65, 625, 320, 680], "text": "光源模块"},
+          {"label": "text", "caption": "Chinese callout to the right of the base.", "bbox": [735, 790, 960, 845], "text": "底座"},
+          {"label": "text", "caption": "A centered small closing note at the bottom.", "bbox": [190, 940, 834, 987], "text": "部件按装配方向分离展示"}
+        ]
+      }
+    }
+  ]
+}

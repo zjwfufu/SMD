@@ -154,7 +154,7 @@ def sample_records(model, net, data, *, grid_size, seed, include_real):
                 if source is not None
                 else list(real.shape[1:])
                 if torch.is_tensor(real)
-                else list(model.input_shape)
+                else adapter.input_shape_from_data(data, default_input_shape=list(model.input_shape))
             )
             noise = torch.randn((count, *shape), device=model.device, dtype=model.precision, generator=generator)
         result = sample_student(model, net, noise, condition, generator)

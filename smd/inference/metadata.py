@@ -2,13 +2,14 @@
 from copy import deepcopy
 
 SAMPLING_FIELDS = {
-    'schema_version', 'network_family', 'model_id', 'precision', 'weights', 'adapter_base',
+    'schema_version', 'network_family', 'model_id', 'model_revision', 'precision', 'weights', 'adapter_base',
 }
 SCHEDULE_FIELDS = {
     'type', 'schedule_type', 'network_family', 'shift', 'min_t', 'max_t',
     'sigma_min', 'dynamic_shift', 'base_shift', 'max_shift', 'base_seq_len',
     'max_seq_len', 'time_shift_type', 'empirical_steps',
     'video_shift', 'audio_shift', 'supports_joint_av',
+    'state_precision', 'denoiser_precision', 'vae_precision', 'timestep_scale',
 }
 SAMPLER_FIELDS = {
     'type', 'student_sample_steps', 'final_step_size_scale', 'embedded_guidance_scale',
@@ -17,6 +18,7 @@ SAMPLER_FIELDS = {
     'model_id', 'model_revision', 'condition_mode', 'transformer_subfolder',
     'video_shift', 'audio_shift', 'condition_video_timestep', 'guidance_distilled',
     'fps', 'num_frames', 'height', 'width',
+    'sigma_grid',
 }
 
 

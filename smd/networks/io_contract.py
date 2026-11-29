@@ -91,6 +91,22 @@ class NetworkIOContract:
 
 
 NETWORK_IO_CONTRACTS: dict[str, NetworkIOContract] = {
+    "moss_image": NetworkIOContract(
+        network_family="moss_image",
+        source="MOSSImageTextEncoder.encode -> MOSSImage.forward",
+        condition_container="tuple(prompt_embeds, prompt_attention_mask)",
+        batch_semantics="tensor_batch_dim0",
+        condition_leaves=(
+            TensorSpec("prompt_embeds", ("B", "S<=4096", 4096), "floating", "Qwen3.5 last hidden state"),
+            TensorSpec("prompt_attention_mask", ("B", "S<=4096"), "bool", "valid unpadded text tokens"),
+        ),
+        latent=TensorSpec("x_t", ("B", 128, "H/16", "W/16"), "float32", "patchified BN-normalized FLUX.2 latent"),
+        accepts=("tuple[Tensor, Tensor]",),
+        notes=(
+            "Thinking-enabled chat template; each text sample is encoded without padding.",
+            "Native BF16 denoiser, FP32 CFG/state/VAE, normalized sigma multiplied by 1000.",
+        ),
+    ),
     "flux": NetworkIOContract(
         network_family="flux",
         source="FluxTextEncoder.encode -> Flux.forward",
@@ -320,10 +336,14 @@ def normalize_network_family(network_family: str) -> str:
 
 def get_network_io_contract(network_family: str) -> NetworkIOContract:
     key = normalize_network_family(network_family)
+    if key == "qwen_image_21":
+        from smd.networks.QwenImage21.io_contract import QWEN_IMAGE_21_IO_CONTRACT
+
+        return QWEN_IMAGE_21_IO_CONTRACT
     try:
         return NETWORK_IO_CONTRACTS[key]
     except KeyError as exc:
-        supported = ", ".join(sorted(NETWORK_IO_CONTRACTS))
+        supported = ", ".join(sorted((*NETWORK_IO_CONTRACTS, "qwen_image_21")))
         raise KeyError(f"No network I/O contract for {network_family!r}. Supported: {supported}") from exc
 
 
@@ -481,6 +501,13 @@ class NetworkIOAdapter:
         *,
         default_input_shape: list[int],
     ) -> list[int]:
+        if self.network_family == "qwen_image_21":
+            return list(data.get("qwen_input_shape", default_input_shape))
+        if self.network_family == "moss_image" and "moss_input_shape" in data:
+            shape = list(data["moss_input_shape"])
+            if len(shape) != 3 or shape[0] != 128 or any(type(v) is not int or v <= 0 for v in shape):
+                raise ValueError("MOSS input shape must be positive integer [128,H/16,W/16].")
+            return shape
         if self.network_family == "qwen_image_edit":
             source_latents = data.get("source_latents", None)
             if isinstance(source_latents, Tensor):
@@ -499,6 +526,15 @@ def make_dummy_condition(
     """Build a no-data dummy condition with the real container semantics."""
     key = normalize_network_family(network_family)
     B, S = batch_size, seq_len
+    if key == "qwen_image_21":
+        return {
+            PRIMARY_CONDITION_KEY: (
+                torch.empty(B, S, 4096, device=device, dtype=dtype),
+                torch.ones(B, S, device=device, dtype=torch.long),
+            ),
+            "image_pad_mask": torch.zeros(B, S, device=device, dtype=torch.bool),
+            "source_latents": (),
+        }
     if key == "flux":
         return torch.empty(B, 768, device=device, dtype=dtype), torch.empty(B, S, 4096, device=device, dtype=dtype)
     if key == "wan":

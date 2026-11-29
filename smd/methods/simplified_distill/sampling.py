@@ -14,11 +14,23 @@ def sample_query_alphas(
     device: torch.device,
     dtype: torch.dtype,
     shared_batch: bool = False,
+    seed: int | None = None,
+    stream_index: int = 0,
 ) -> torch.Tensor:
     """Sample per-segment query alphas without changing the default RNG path."""
     if mode == "random":
         sample_batch = 1 if shared_batch else batch_size
-        values = torch.rand(sample_batch, num_query_points, device=device, dtype=dtype)
+        generator = None
+        count = num_query_points
+        if seed is not None:
+            generator = torch.Generator(device=device).manual_seed(
+                (seed + iteration * 1_000_003 + segment_index * 10_007 + stream_index * 1_009) % (2**63 - 1)
+            )
+            # Paired two/four-query ablations share their first two draws without
+            # consuming the trajectory's global initial-noise RNG stream.
+            count = max(4, count)
+        values = torch.rand(sample_batch, count, device=device, dtype=dtype, generator=generator)
+        values = values[:, :num_query_points]
         return values.expand(batch_size, -1) if shared_batch else values
     if mode != "random_endpoint":
         raise ValueError(f"query_alpha_mode must be 'random' or 'random_endpoint', got {mode!r}")

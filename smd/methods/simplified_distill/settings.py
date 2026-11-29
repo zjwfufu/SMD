@@ -24,6 +24,8 @@ def validate_config(cfg):
         raise ValueError("query_point_sampling must be raw_t or sigma.")
     if cfg.query_alpha_mode not in {"random", "random_endpoint"}:
         raise ValueError("Unknown query_alpha_mode.")
+    if cfg.query_seed is not None and (type(cfg.query_seed) is not int or cfg.query_seed < 0):
+        raise ValueError("query_seed must be a nonnegative integer or None.")
     if cfg.query_alpha_mode == "random_endpoint" and cfg.pivot_num_query_points != 1:
         raise ValueError("random_endpoint requires one query.")
     if not 0 < cfg.velocity_distance_beta <= 2:

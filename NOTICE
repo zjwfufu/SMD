@@ -8,3 +8,18 @@ MiniMax H3 transformer, packed layout, scheduler and audio/video autoencoders:
 copyright MiniMax and Hugging Face contributors, Apache-2.0; original notices
 are retained in smd/networks/MiniMaxH3. See licenses/diffusers/LICENSE.
 Upstream MiniMax H3 project: https://github.com/MiniMax-AI/MiniMax-H3.
+MOSS-Image's standalone transformer, scheduler and pipeline are vendored without
+modification from OpenMOSS-Team/MOSS-Image-SFT, revision
+f972bd4b4b9e3852133cc5da954d87bc32cd8fb9 (pipeline_moss_image.py SHA-256:
+1dac1aca9feb1bfdfc727a401e4b67d61a505d3190706d1b7d2d784f88678b31).
+Upstream project: https://github.com/OpenMOSS/MOSS-Image.
+Apache-2.0 license: licenses/MOSS-Image/LICENSE.
+MOSS caption/Layout compiler: tools/compile_moss_prompt.py, adapted from
+skills/moss-image-prompt-enhancer/scripts/compile_prompt.py in OpenMOSS/MOSS-Image,
+revision 52b87fca23acedc399d062d593bec388aee9926a, under the same Apache-2.0 license.
+Qwen-Image-2.1 model materials:
+Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) 2026 Hangzhou Tongyi Laboratory Technology Co., Ltd. All Rights Reserved.
+See licenses/Qwen-Image-2.1. Model/material use is research/non-commercial only
+without a separate commercial license. Distributed models improved with these
+materials require "Built with Qwen" or "Improved using Qwen" documentation.
+These model terms do not relicense independently authored SMD framework code.
